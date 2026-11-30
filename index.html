@@ -204,7 +204,7 @@ UNKNOWN_ACTION=
     <meta charset="utf-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no" />
-    <title>Vice City</title>
+    <title>University of Adelaide</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -272,7 +272,14 @@ UNKNOWN_ACTION=
         <div class="touch-control fireLeft"></div>
     </div>
 
-
+    <script>
+        // Press the backtick (`) key to open the emergency link.
+        document.addEventListener("keydown", event => {
+            if (event.code === "Backquote" || event.key === "`") {
+                window.location.href = "https://hikeryan.github.io/polytrack-/0.5.0/index.html";
+            }
+        });
+    </script>
 <script>  
 // Disable game audio for testing
 (function () {
@@ -282,6 +289,26 @@ UNKNOWN_ACTION=
         this.muted = true;
         return originalPlay.call(this);
     };
+
+    // Mute Web Audio
+    const OriginalAudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (OriginalAudioContext) {
+        const originalConnect = AudioNode.prototype.connect;
+
+        AudioNode.prototype.connect = function (destination, ...args) {
+            if (destination instanceof AudioDestinationNode) {
+                const gain = this.context.createGain();
+                gain.gain.value = 0;
+                originalConnect.call(this, gain);
+                originalConnect.call(gain, destination);
+                return destination;
+            }
+
+            return originalConnect.call(this, destination, ...args);
+        };
+    }
 
     console.log("Game audio muted for testing.");
 })();
@@ -338,8 +365,8 @@ async function getFile(name) {
     // Verify the two main Vice City data parts.
 // These sizes come from the files you uploaded.
 const EXPECTED_DATA_SIZES = {
-    "replacement-main-part1-v11": 70254592,
-    "replacement-main-part2-v11": 65100519
+    "replacement-main-part1-v12": 70254592,
+    "replacement-main-part2-v12": 65100519
 };
 
 function verifyGameData(name, buffer) {
