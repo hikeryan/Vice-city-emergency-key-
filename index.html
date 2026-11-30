@@ -372,20 +372,11 @@ const EXPECTED_DATA_SIZES = {
 function verifyGameData(name, buffer) {
     const expected = EXPECTED_DATA_SIZES[name];
 
-    if (expected === undefined) {
-        return;
-    }
+    if (expected === undefined) return true;
 
     const actual = buffer.byteLength;
 
-    if (actual === expected) {
-        console.log(
-            "[Vice City] DATA OK:",
-            name,
-            actual,
-            "bytes"
-        );
-    } else {
+    if (actual !== expected) {
         console.error(
             "[Vice City] DATA SIZE MISMATCH:",
             name,
@@ -394,9 +385,13 @@ function verifyGameData(name, buffer) {
             "Actual:",
             actual
         );
+        return false;
     }
+
+    console.log("[Vice City] DATA OK:", name, actual, "bytes");
+    return true;
 }
-async function fetchWithCache(name, url) {
+    async function fetchWithCache(name, url) {
     let cached = await getFile(name);
     if (cached) {
     verifyGameData(name, cached);
