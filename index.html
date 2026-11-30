@@ -518,11 +518,11 @@ Promise.all([
     Promise.all([
        fetchWithCache(
     KEY1,
-    REPO + DATA_NAMES[0] + "?v=11"
+    REPO + DATA_NAMES[0] + `?v=${DATA_VERSION}`
 ),
 fetchWithCache(
     KEY2,
-    REPO + DATA_NAMES[1] + "?v=11"
+    REPO + DATA_NAMES[1] + `?v=${DATA_VERSION}`
 )
     ]).then(async buffers => { if (BASE_MODE === "orig") await applyOrigPatch(buffers); return URL.createObjectURL(new Blob(buffers)); }),
 
