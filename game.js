@@ -75,6 +75,10 @@ var dataPromise = (async function loadData() {
         console.error('Failed to open cache:', e);
     }
     const response = await fetch(data_content);
+
+if (!response.ok) {
+    throw new Error("Data download failed: " + response.status);
+}
     const reader = response.body.getReader();
     let receivedLength = 0;
     let chunks = [];
@@ -87,7 +91,11 @@ var dataPromise = (async function loadData() {
             setStatus(`Downloading...(${receivedLength}/${dataSize})`);
         }
     }
-    let buffer = new Uint8Array(receivedLength);
+  if (receivedLength !== 135355111) {
+    throw new Error("Incorrect data size: " + receivedLength);
+}
+
+let buffer = new Uint8Array(receivedLength);
     let position = 0;
     for (let chunk of chunks) {
         buffer.set(chunk, position);
