@@ -61,7 +61,7 @@ let haveOriginalGame = true;
 })();
 
 data_content = "index.data";
-wasm_content = "https://hikeryan.github.io/Vice-city-emergency-key-/index.wasm";
+wasm_content = new URL("index.wasm", document.baseURI).href;
 
 var dataPromise = (async function loadData() {
     let cache;
