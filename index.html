@@ -463,7 +463,9 @@ const BASE_MODE = Q.get("base") === "orig" ? "orig" : "mine";
 const REDIR_MODE = ["all", "none", "npc", "particle"].includes(Q.get("redir")) ? Q.get("redir") : "all";
 const REPO = "https://raw.githubusercontent.com/hikeryan/Vice-city-emergency-key-/main/";
 const DATA_NAMES = ["index.data.part1", "index.data.part2"];
-const KEY1 = "replacement-main-part1-v11", KEY2 = "replacement-main-part2-v11";
+const DATA_VERSION = "v12";
+const KEY1 = `replacement-main-part1-${DATA_VERSION}`;
+const KEY2 = `replacement-main-part2-${DATA_VERSION}`;
 window.__variant = "base=" + BASE_MODE + " redir=" + REDIR_MODE;
 
 // OFF by default (experiment only). Add ?audio=off to skip downloading the nine radio-station archives (about 500 MB):
