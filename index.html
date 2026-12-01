@@ -424,7 +424,9 @@ function verifyGameData(name, buffer) {
     }
 
     if (received === 0) throw new Error(`Downloaded an empty file: ${url}`);
-    verifyGameData(name, fullBuffer.buffer);
+   if (!verifyGameData(name, fullBuffer.buffer)) {
+    throw new Error("Invalid game data: " + name);
+}
     await saveFile(name, fullBuffer.buffer); // Cache it
     return fullBuffer.buffer;
 }
