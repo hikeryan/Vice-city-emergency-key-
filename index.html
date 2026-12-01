@@ -393,8 +393,7 @@ function verifyGameData(name, buffer) {
 }
     async function fetchWithCache(name, url) {
     let cached = await getFile(name);
-    if (cached) {
-    verifyGameData(name, cached);
+  if (cached && verifyGameData(name, cached)) {
     return cached;
 }
 
