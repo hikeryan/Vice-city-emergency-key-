@@ -365,8 +365,8 @@ async function getFile(name) {
     // Verify the two main Vice City data parts.
 // These sizes come from the files you uploaded.
 const EXPECTED_DATA_SIZES = {
-    "replacement-main-part1-v13": 70254592,
-    "replacement-main-part2-v13": 65100519
+    "replacement-main-part1-v16": 70254592,
+    "replacement-main-part2-v16": 65100519
 };
 
 function verifyGameData(name, buffer) {
@@ -459,7 +459,7 @@ const BASE_MODE = Q.get("base") === "orig" ? "orig" : "mine";
 const REDIR_MODE = ["all", "none", "npc", "particle"].includes(Q.get("redir")) ? Q.get("redir") : "all";
 const REPO = "https://raw.githubusercontent.com/hikeryan/Vice-city-emergency-key-/main/";
 const DATA_NAMES = ["index.data.part1", "index.data.part2"];
-const DATA_VERSION = "v13";
+const DATA_VERSION = "v16";
 const KEY1 = `replacement-main-part1-${DATA_VERSION}`;
 const KEY2 = `replacement-main-part2-${DATA_VERSION}`;
 window.__variant = "base=" + BASE_MODE + " redir=" + REDIR_MODE;
