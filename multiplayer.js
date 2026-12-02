@@ -57,6 +57,9 @@ export async function openMultiplayer(popup, startGame) {
         <button id="mp-join">Join Room</button>
         <br><br>
         <p id="mp-status"></p>
+        <div id="mp-players"></div>
+<button id="mp-start" hidden>Start Game</button>
+<br><br>
         <button id="mp-back">Back</button>
     `;
 
