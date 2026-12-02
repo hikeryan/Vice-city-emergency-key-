@@ -115,7 +115,11 @@ export async function openMultiplayer(popup, startGame) {
         panel.querySelector("#mp-join").hidden = true;
         panel.querySelector("#mp-code").hidden = true;
         panel.querySelector("#mp-back").textContent = "Leave Room";
+ const startButton = panel.querySelector("#mp-start");
 
+startButton.onclick = () => run(async () => {
+    await set(ref(db, `rooms/${code}/started`), true);
+});
         unsubscribe = onValue(roomRef, snapshot => {
             const data = snapshot.val();
 
