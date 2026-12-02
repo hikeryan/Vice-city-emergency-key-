@@ -371,10 +371,26 @@ const gameModeReady = new Promise(resolve => {
         resolve();
     };
 
-    popup.querySelector("#multiplayer").onclick = () => {
-        popup.querySelector("#mode-status").textContent =
-            "Multiplayer is coming soon!";
-    };
+popup.querySelector("#multiplayer").onclick = async () => {
+    const button = popup.querySelector("#multiplayer");
+    const status = popup.querySelector("#mode-status");
+
+    button.disabled = true;
+    status.textContent = "Connecting to multiplayer...";
+
+    try {
+        const multiplayer = await import(
+            new URL("./multiplayer.js", window.location.href).href
+        );
+
+        await multiplayer.openMultiplayer(popup);
+    } catch (error) {
+        status.textContent = "Connection failed: " + error.message;
+        button.disabled = false;
+        console.error(error);
+    }
+};
+
 });
 
 const loadingText = document.querySelector("#loading-text");
