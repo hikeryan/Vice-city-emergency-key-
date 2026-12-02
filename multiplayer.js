@@ -34,7 +34,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-export async function openMultiplayer(popup) {
+export async function openMultiplayer(popup, startGame) {
     await setPersistence(auth, inMemoryPersistence);
 
     const user = auth.currentUser ||
