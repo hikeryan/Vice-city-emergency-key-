@@ -380,7 +380,7 @@ popup.querySelector("#multiplayer").onclick = async () => {
 
     try {
         const multiplayer = await import(
-            new URL("./multiplayer.js", window.location.href).href
+      new URL("./multiplayer.js?v=2", window.location.href).href
         );
 
     await multiplayer.openMultiplayer(popup, () => {
