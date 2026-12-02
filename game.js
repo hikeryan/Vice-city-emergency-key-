@@ -236,7 +236,7 @@ async function loadGame(data) {
     window.Module = Module;
     const script = document.createElement('script');
     script.async = true;
-    script.src = new URL("./index.js?npc=1", window.location.href).href;
+    script.src = new URL("./index.js", window.location.href).href;
     document.body.appendChild(script);
     document.body.classList.add('gameIsStarted');
 
