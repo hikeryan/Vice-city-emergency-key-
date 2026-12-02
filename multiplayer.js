@@ -133,6 +133,31 @@ startButton.onclick = () => run(async () => {
             status.textContent =
                 "Room Code: " + code +
                 " | Players: " + count + "/4";
+            const isHost = data.host === uid;
+
+startButton.hidden = !isHost;
+startButton.disabled = count < 2;
+
+const players = Object.keys(data.players || {});
+
+panel.querySelector("#mp-players").textContent =
+    players.map((id, i) =>
+        "Player " + (i + 1) +
+        (id === data.host ? " (Host)" : "") +
+        (id === uid ? " (You)" : "")
+    ).join(" | ");
+
+if (data.started === true) {
+    if (unsubscribe) unsubscribe();
+
+    window.multiplayerSession = {
+        roomCode: code,
+        playerId: uid,
+        isHost: isHost
+    };
+
+    startGame();
+}
         });
     }
 
