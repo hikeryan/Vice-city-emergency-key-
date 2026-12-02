@@ -383,7 +383,11 @@ popup.querySelector("#multiplayer").onclick = async () => {
             new URL("./multiplayer.js", window.location.href).href
         );
 
-        await multiplayer.openMultiplayer(popup);
+    await multiplayer.openMultiplayer(popup, () => {
+    window.gameMode = "multiplayer";
+    popup.remove();
+    resolve();
+});
     } catch (error) {
         status.textContent = "Connection failed: " + error.message;
         button.disabled = false;
