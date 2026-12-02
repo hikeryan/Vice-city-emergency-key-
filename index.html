@@ -567,6 +567,7 @@ async function cleanupOldCaches() {
         console.log("cleaned old cached data: " + old.join(", "));
     } catch (e) { console.log("cache cleanup skipped", e); }
 }
+gameModeReady.then(() => {
 cleanupOldCaches();
 
 // Start fetching and caching
@@ -671,6 +672,7 @@ fetchWithCache(
     } catch (error) {
         console.error(error);
         loadingText.textContent = "Loading failed: " + error.message;
-    }
+   }
 });
-  </script>
+});
+</script>
