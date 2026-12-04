@@ -334,7 +334,7 @@ const memory = isIPad
 	} else {
 		await Promise.all(Array.from({ length: 8 }, worker));
 	}
-	if (start) {
+if (start && !isIPad) {
 		setStatus(T("Loading {0}", loadArea()));
 		const res = await fetch(`${dataUrl}/${start.path}?v=${start.hash}`);
 		if (res.ok) {
