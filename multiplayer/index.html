@@ -223,9 +223,7 @@ async function loadEagerFiles() {
     (navigator.platform === "MacIntel" &&
      navigator.maxTouchPoints > 1);
 
-const memory = isIPad
-    ? []
-    : ranged.filter((f) => f.memory);
+const memory = [];
 	const totalBytes = files.reduce((n, f) => n + f.size, 0);
 	// Image files flagged "memory" are downloaded whole and kept in the page, so that
 	// streaming never waits on the network while playing. The browser keeps them between visits.
