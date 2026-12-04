@@ -18,7 +18,7 @@ async function launch(code){
   if(!/^[a-f0-9]{64}$/.test(ticket))throw Error('Invalid access ticket');
   const ws='wss://vc-multiplayer-33315d.subhub.tr/ws?room='+encodeURIComponent(code)+'&ticket='+encodeURIComponent(ticket);
   sessionStorage.setItem('vcRoomServer',ws);
-  location.href='index.html?privateRoom=1';
+ location.href = "https://hikeryan.github.io/VC-Multiplayer-Assets/index.html?data=.&privateRoom=1";
  }catch(e){status(e.message);launching=false;el('retry').hidden=false;el('leave').disabled=false;}
 }
 el('retry').onclick=()=>{if(room)void launch(room)};
