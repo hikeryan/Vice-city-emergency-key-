@@ -353,7 +353,14 @@ Object.defineProperty(window, "devicePixelRatio", { get: () => 1 });
 function fitCanvas() {
 	const c = document.getElementById("canvas");
 	// Phones draw fewer pixels: menu.json says how many (window.vcRenderWidth is set once it is read).
-	const k = window.vcRenderWidth ? Math.min(screenRatio, window.vcRenderWidth / window.innerWidth) : Math.max(1, Math.min(screenRatio, 2560 / window.innerWidth));
+	const mobileDevice = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+const k = mobileDevice
+    ? Math.min(1, 800 / window.innerWidth)
+    : window.vcRenderWidth
+        ? Math.min(screenRatio, window.vcRenderWidth / window.innerWidth)
+        : Math.max(1, Math.min(screenRatio, 2560 / window.innerWidth));
 	c.style.width = Math.round(window.innerWidth * k) + "px";
 	c.style.height = Math.round(window.innerHeight * k) + "px";
 	c.style.transform = `scale(${1 / k})`;
